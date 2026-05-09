@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App del Clima</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container my-5">
+    <h1 class="text-center title mb-4">El clima en:</h1>
+    <form class="search-loaction mb-5">
+        <input type="text" name="city" placeholder="Escribe una ciudad..." autocomplete="off"
+        class="form-control text-muted form-rounded p-4 shadow-sm">
+    </form>
+
+    <!-- TARJETA PRINCIPAL (Día Actual) -->
+    <div class="card rounded my-3 shadow-lg d-none back-card">
+        <div class="card-top text-center">
+            <div class="city-name my-3">
+                <p id="city-display">Honduras</p>
+                <span id="country-display">...</span>
+            </div>
+            <img src="img/night_image.svg" alt="" class="card-img-top time">
+        </div>
+        <div class="card-body">
+            <div class="card-mid row">
+                <div class="col-8 text-center temp">
+                    <span id="current-temp">30&deg;C</span>
+                </div>
+                <div class="col-4 condition-temp">
+                    <p class="condition">Tormenta</p>
+                    <p class="high">Máx: 30&deg;C</p>
+                    <p class="low">Mín: 27&deg;C</p>
+                </div>
+            </div>
+            <div class="icon-container card shadow mx-auto">
+                <img id="main-icon" src="img/cloud.svg" alt="Cloud">
+            </div>
+            <div class="card-bottom px-5 py-4 row">
+                <div class="col text-center">
+                    <p id="feels-like">30&deg;C</p>
+                    <span>Sensación</span>
+                </div>
+                <div class="col text-center">
+                    <p id="humidity">55%</p>
+                    <span>Humedad</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN DE PRONÓSTICO (7 DÍAS) -->
+    <div id="forecast-section" class="mt-5 d-none">
+        <h3 class="text-center mb-4 text-white">Pronóstico para los próximos días</h3>
+        <div id="forecast-container" class="row g-3 justify-content-center">
+            <!-- Aquí JavaScript insertará las 7 tarjetas -->
+        </div>
+    </div>
+
+  </div>  
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/request.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
